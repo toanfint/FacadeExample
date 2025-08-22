@@ -1,0 +1,13 @@
+<h2>Danh sách User</h2>
+<ul>
+    <li *ngFor="let user of users$ | async" (click)="onSelect(user.id)">
+        {{ user.name }} ({{ user.email }})
+    </li>
+</ul>
+
+<div *ngIf="selectedUser$ | async as user">
+    <h3>Chi tiết User</h3>
+    <p>Id: {{user.id}}</p>
+    <p>Name: {{user.name}}</p>
+    <p>Email: {{user.email}}</p>
+</div>
